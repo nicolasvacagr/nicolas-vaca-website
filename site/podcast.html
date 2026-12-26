@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Untold Podcast | Nicolas Vaca</title>
+<meta name="description" content="Untold is a weekly podcast hosted by Nicolas Vaca: long conversations with researchers and thinkers about psychology, relationships and modern society.">
+<meta name="theme-color" content="#00182a">
+<link rel="canonical" href="https://www.nicolasvacagr.com/podcast">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nicolas Vaca">
+<meta property="og:title" content="Untold Podcast | Nicolas Vaca">
+<meta property="og:description" content="Untold is a weekly podcast hosted by Nicolas Vaca: long conversations with researchers and thinkers about psychology, relationships and modern society.">
+<meta property="og:url" content="https://www.nicolasvacagr.com/podcast">
+<meta property="og:image" content="https://www.nicolasvacagr.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Untold Podcast | Nicolas Vaca">
+<meta name="twitter:description" content="Untold is a weekly podcast hosted by Nicolas Vaca: long conversations with researchers and thinkers about psychology, relationships and modern society.">
+<meta name="twitter:image" content="https://www.nicolasvacagr.com/img/og.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Josefin+Sans:wght@300;400;600&family=Lora:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/boot.js"></script>
+
+</head>
+<body data-page="inner">
+<a class="skip" href="#main">Skip to content</a>
+<div id="nav" class="inner">
+  <div class="nav-full"><a class="nav-brand" href="/"><img class="mk-cream" src="/logo/mark-cream.svg" alt=""><img class="mk-ink" src="/logo/mark-prussian.svg" alt="">Nicolas Vaca</a><nav class="nav-links" aria-label="Main"><a href="/about">About</a><a href="/podcast" aria-current="page">Podcast</a><a href="/thoughts">Thoughts</a><a href="/contact">Contact</a></nav></div>
+  <div class="nav-pill"><a class="nav-brand" href="/"><img class="mk-cream" src="/logo/mark-cream.svg" alt=""><img class="mk-ink" src="/logo/mark-prussian.svg" alt="">Nicolas Vaca</a><nav class="nav-links" aria-label="Main"><a href="/about">About</a><a href="/podcast" aria-current="page">Podcast</a><a href="/thoughts">Thoughts</a><a href="/contact">Contact</a></nav></div>
+  <button id="burger" class="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+</div>
+<div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <button id="menu-close" class="menu-close" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a><a href="/about">About</a><a href="/podcast">Podcast</a><a href="/thoughts">Thoughts</a><a href="/contact">Contact</a>
+</div>
+<main id="main">
+<header class="page-head" data-theme="dark">
+  <p class="label">The podcast</p>
+  <h1><img class="wordmark" src="/logo/untold-cream.svg" alt="Untold" width="500" height="150"></h1>
+  <p class="lead">So much is unknown. <span class="accent">Learn more in &lsquo;Untold&rsquo;.</span> Long conversations about psychology, relationships and the questions worth asking out loud. A new episode every week.</p>
+  <div class="btn-row" style="margin-top:34px"><a class="btn btn--solid" href="https://open.spotify.com/show/5FGKcMKTWyOAPTgkGNxATB" target="_blank" rel="noopener">Spotify</a><a class="btn" href="https://podcasts.apple.com/co/podcast/untold/id1881240541" target="_blank" rel="noopener">Apple Podcasts</a><a class="btn" href="https://youtube.com/@nicolasvacagr" target="_blank" rel="noopener">YouTube</a></div>
+</header>
+
+<section class="section" data-theme="light" aria-labelledby="start-h">
+  <div class="wrap">
+    <div class="head-row reveal"><div><p class="label">New to Untold?</p><h2 class="h-section" id="start-h" style="margin-top:12px">Start <em>here</em></h2></div>
+      <p class="prose" style="max-width:30em"><span style="color:var(--ink-dim)">Five conversations I would play for a friend who has never heard the show.</span></p></div>
+    <div class="start" id="start"></div>
+  </div>
+</section>
+
+<section class="section" data-theme="light" style="padding-top:0" aria-labelledby="latest-h">
+  <div class="wrap">
+    <hr class="rule" style="margin-bottom:var(--block)">
+    <p class="label reveal" id="latest-h" style="margin-bottom:28px">Latest conversation</p>
+    <div class="feature reveal" id="feature"><p>Loading&hellip;</p></div>
+  </div>
+</section>
+
+<section class="section" data-theme="light" style="padding-top:0" aria-labelledby="all-h">
+  <div class="wrap">
+    <hr class="rule" style="margin-bottom:var(--block)">
+    <div class="head-row"><div><p class="label">All episodes</p><h2 class="h-section" id="all-h" style="margin-top:12px">Every <em>conversation</em></h2></div><p class="label" id="count" aria-live="polite"></p></div>
+    <div class="tools">
+      <div class="chips" role="group" aria-label="Filter episodes">
+        <button class="chip" data-kind="all" aria-pressed="true">All</button>
+        <button class="chip" data-kind="guest" aria-pressed="false">Interviews</button>
+        <button class="chip" data-kind="qa" aria-pressed="false">Solo Q&amp;A</button>
+      </div>
+      <input class="search" id="search" type="search" placeholder="Search guest or topic" aria-label="Search episodes">
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="section" data-theme="blue" aria-labelledby="show-h">
+  <div class="wrap two two--mid">
+    <div><p class="label reveal">About the show</p><h2 class="h-section reveal" id="show-h" style="margin-top:12px;--d:.08s">Everything must be <em>said again</em></h2></div>
+    <div class="prose reveal" style="--d:.14s">
+      <p>Andr&eacute; Gide once wrote: &ldquo;Everything that needs to be said has already been said. But since no one was listening, everything must be said again.&rdquo; That is what drives this show.</p>
+      <p>I started it because I kept coming across ideas that deserved a bigger audience: research buried in papers, questions people should ask themselves but don&rsquo;t, stories no one knew. The format is simple. Long-form, unscripted, an open conversation for anyone interested to listen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="guest" data-theme="dark" aria-labelledby="guest-h">
+  <div class="wrap two">
+    <div><p class="label reveal">Be a guest</p><h2 class="h-section reveal" id="guest-h" style="margin-top:12px;--d:.08s">Something worth <em>sharing</em>?</h2>
+      <div class="prose reveal" style="margin-top:22px;--d:.14s"><p>If your approach to life is unconventional, you have an idea to expose to the world, or an unknown story you want to tell, consider coming to Untold. You do not need a big following. If it is interesting, we can speak about it.</p></div></div>
+    <form class="form reveal" data-form data-subject="Untold: guest application" style="--d:.1s">
+      <label>Your name<input class="input" name="name" required autocomplete="name"></label>
+      <label>Email<input class="input" type="email" name="email" required autocomplete="email"></label>
+      <label>What is your story or idea?<textarea class="textarea" name="story" required></textarea></label>
+      <label>Link (optional)<input class="input" type="url" name="link" placeholder="https://"></label>
+      <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div><button class="btn btn--solid" type="submit">Send it &rarr;</button></div>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="footer" data-theme="dark">
+  <div class="footer-name" aria-label="Nicolas Vaca"><span>Nicolas</span><img src="/logo/mark-cream.svg" alt=""><span>Vaca</span></div>
+  <div class="footer-grid">
+    <div><p class="label">Write to me</p><a href="mailto:contact@nicolasvacagr.com">contact@nicolasvacagr.com</a><a href="/contact">Contact page</a></div>
+    <div><p class="label">My time</p><p class="footer-time"><span data-clock>--:--</span></p><p class="label" style="margin-top:6px">Madrid, CET</p></div>
+    <div><p class="label">Listen</p><a href="https://open.spotify.com/show/5FGKcMKTWyOAPTgkGNxATB" target="_blank" rel="noopener">Spotify</a><a href="https://podcasts.apple.com/co/podcast/untold/id1881240541" target="_blank" rel="noopener">Apple Podcasts</a><a href="https://youtube.com/@nicolasvacagr" target="_blank" rel="noopener">YouTube</a></div>
+    <div><p class="label">Follow</p><a href="https://x.com/nicolasvacagr" target="_blank" rel="noopener">X</a><a href="https://instagram.com/nicolasvacagr" target="_blank" rel="noopener">Instagram</a><a href="https://youtube.com/@nicolasvacagr" target="_blank" rel="noopener">YouTube</a><a href="https://linkedin.com/in/nicovaca" target="_blank" rel="noopener">LinkedIn</a><a href="https://nicolasvaca.substack.com" target="_blank" rel="noopener">Substack</a></div>
+  </div>
+  <div class="footer-bottom"><span>&copy; 2026 Nicolas Vaca</span><span><a href="/privacy">Privacy</a><button id="to-top" class="to-top" aria-label="Back to top">&uarr;</button></span></div>
+</footer>
+<script src="/js/config.js"></script>
+<script src="/js/site.js"></script>
+<script src="/js/episodes.js"></script>
+</body>
+</html>
