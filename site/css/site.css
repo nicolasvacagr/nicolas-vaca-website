@@ -82,25 +82,25 @@ p, li, blockquote { text-wrap: pretty; }
 [data-theme='light'] .btn--solid { background: var(--ink); color: var(--cream); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 
-/* ---------- navigation (two layers: full bar at the top of the home page, floating pill after scrolling) ---------- */
-#nav { position: fixed; top: 18px; left: 0; right: 0; z-index: 1000; height: 56px; pointer-events: none; color: var(--cream); }
+/* ---------- navigation (one bar: full width at the top of the home page, then it glides sideways into a floating pill) ---------- */
+#nav { --glide: 0.8s cubic-bezier(0.65, 0, 0.35, 1); position: fixed; top: 18px; left: 0; right: 0; z-index: 1000; height: 56px; padding: 0 var(--edge); display: flex; justify-content: flex-end; align-items: flex-start; pointer-events: none; color: var(--cream); }
 #nav.is-light { color: var(--ink); }
-.nav-full { position: absolute; inset: 0 var(--edge); display: flex; align-items: center; justify-content: space-between; pointer-events: auto; transition: opacity 0.4s var(--ease), transform 0.4s var(--ease); }
-.nav-pill { position: absolute; top: 0; right: var(--edge); display: flex; align-items: center; gap: 26px; padding: 0 26px; height: 52px; border-radius: 999px; backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); background: rgba(0, 24, 42, 0.45); border: 1px solid rgba(243, 240, 226, 0.18); opacity: 0; transform: translateY(-10px); pointer-events: none; transition: opacity 0.4s var(--ease), transform 0.4s var(--ease), background 0.3s, border-color 0.3s; }
-#nav.is-light .nav-pill { background: rgba(243, 240, 226, 0.7); border-color: rgba(0, 24, 42, 0.14); }
-#nav.is-compact .nav-full, #nav.inner .nav-full { opacity: 0; transform: translateY(-10px); pointer-events: none; }
-#nav.is-compact .nav-pill, #nav.inner .nav-pill { opacity: 1; transform: none; pointer-events: auto; }
-.nav-brand { display: inline-flex; align-items: center; min-height: 32px; gap: 12px; font-family: var(--label); font-weight: 400; font-size: 14px; letter-spacing: 0.3em; text-transform: uppercase; }
+/* flex-grow goes from 1 to 0, so the bar narrows from full width to exactly its content. Nothing moves up or down.
+   The negative margin lines the text up with the page edges at the top, while the pill keeps the same padding throughout. */
+.nav-full { flex: 1 0 auto; height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 32px; margin: 0 -26px; padding: 0 26px; border-radius: 999px; background-color: rgba(0, 24, 42, 0); box-shadow: inset 0 0 0 1px rgba(243, 240, 226, 0); -webkit-backdrop-filter: blur(0px) saturate(1); backdrop-filter: blur(0px) saturate(1); pointer-events: auto; transition: flex-grow var(--glide), margin var(--glide), background-color 0.4s, box-shadow 0.4s, -webkit-backdrop-filter 0.4s, backdrop-filter 0.4s; }
+#nav.is-compact .nav-full, #nav.inner .nav-full { flex-grow: 0; margin: 0; background-color: rgba(0, 24, 42, 0.45); box-shadow: inset 0 0 0 1px rgba(243, 240, 226, 0.18); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
+#nav.is-light.is-compact .nav-full, #nav.is-light.inner .nav-full { background-color: rgba(243, 240, 226, 0.7); box-shadow: inset 0 0 0 1px rgba(0, 24, 42, 0.14); }
+.nav-pill { display: none; }            /* second copy of the menu still in the HTML, no longer used */
+.nav-brand { display: inline-flex; white-space: nowrap; align-items: center; min-height: 32px; gap: 12px; font-family: var(--label); font-weight: 400; font-size: 14px; letter-spacing: 0.3em; text-transform: uppercase; }
 .nav-brand img { height: 20px; width: auto; }
 .nav-brand .mk-ink { display: none; }
 #nav.is-light .nav-brand .mk-cream { display: none; }
 #nav.is-light .nav-brand .mk-ink { display: inline; }
 .nav-links { display: flex; gap: clamp(18px, 2.6vw, 36px); }
-.nav-links a, .nav-pill > a { font-family: var(--label); font-weight: 400; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.86; transition: opacity 0.2s; position: relative; padding: 6px 0; }
+.nav-links a { font-family: var(--label); font-weight: 400; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.86; transition: opacity 0.2s; position: relative; padding: 6px 0; }
 .nav-links a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--ease); }
 .nav-links a:hover, .nav-links a[aria-current] { opacity: 1; }
 .nav-links a:hover::after, .nav-links a[aria-current]::after { transform: scaleX(1); }
-.nav-pill .nav-brand { padding-right: 6px; font-size: 13px; }
 .nav-burger { display: none; width: 48px; height: 48px; border-radius: 50%; position: absolute; top: 4px; right: var(--pad); background: rgba(0, 24, 42, 0.45); border: 1px solid rgba(243, 240, 226, 0.18); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); pointer-events: auto; flex-direction: column; gap: 5px; align-items: center; justify-content: center; }
 #nav.is-light .nav-burger { background: rgba(243, 240, 226, 0.7); border-color: rgba(0, 24, 42, 0.14); }
 .nav-burger span { width: 17px; height: 1.5px; background: currentColor; }
@@ -110,7 +110,7 @@ p, li, blockquote { text-wrap: pretty; }
 .menu a:hover { color: var(--glow); }
 .menu-close { position: absolute; top: 20px; right: var(--pad); width: 48px; height: 48px; font-size: 22px; opacity: 0.7; }
 @media (max-width: 860px) {
-  .nav-full, .nav-pill { display: none; }
+  .nav-full { display: none; }
   .nav-burger { display: flex; }
 }
 
