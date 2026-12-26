@@ -139,20 +139,17 @@ p, li, blockquote { text-wrap: pretty; }
 }
 
 /* ---------- story: sentences light up while you scroll ---------- */
-.story { height: 420vh; background: var(--deep); position: relative; }
+.story { height: 500vh; background: var(--deep); position: relative; }
 /* The text must always fit inside the pinned screen: its size follows the window height as well as the width,
    it keeps clear of the navigation (top) and the progress line (bottom), and "safe center" never pushes it above the top edge. */
 .story-stick { position: sticky; top: 0; height: 100svh; display: flex; align-items: safe center; padding: clamp(84px, 12svh, 120px) var(--edge) clamp(64px, 9svh, 96px); overflow-x: clip; }
 .story-stick::before { content: ''; position: absolute; inset: 0; background: radial-gradient(70% 55% at 85% 105%, rgba(180, 208, 222, 0.2), transparent 70%); pointer-events: none; }
 .story-text { max-width: 1180px; font-family: var(--serif); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; font-size: clamp(22px, min(4.5vw, 5.4svh), 62px); position: relative; }
-.story-text .s { color: rgba(243, 240, 226, 0.14); transition: color 0.6s var(--ease); }
-.story-text .s.lit { color: var(--cream); }
-.story-text .s.read { color: rgba(243, 240, 226, 0.5); }
+.story-text .s { color: var(--cream); }        /* home.js sets how bright each word is */
 .story-bar { position: absolute; left: var(--edge); right: var(--edge); bottom: 36px; height: 1px; background: var(--cream-faint); }
 .story-bar b { display: block; height: 100%; width: 100%; background: var(--cream); transform: scaleX(var(--p, 0)); transform-origin: left; }
 .no-motion .story { height: auto; }
 .no-motion .story-stick { position: static; height: auto; padding: var(--section) var(--edge); }
-.no-motion .story-text .s { color: var(--cream); }
 .no-motion .story-bar { display: none; }
 
 /* ---------- about teaser ---------- */
@@ -267,6 +264,9 @@ a.thumb:hover img, .card:hover .thumb img { transform: scale(1.04); }
 .tlp { position: absolute; inset: 0; opacity: 0; transition: opacity 0.7s var(--ease), transform 0.9s var(--ease); transform: scale(1.03); }
 .tlp.on { opacity: 1; transform: none; }
 .tlp img { width: 100%; height: 100%; object-fit: cover; border-radius: 3px; }
+.tlp.land { display: grid; align-content: center; }         /* wide photos are shown whole, not cropped to the tall frame */
+.tlp.land img { height: auto; }
+.tl-img.land { aspect-ratio: auto; height: auto; }
 .tlp.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: center; }
 .tlp.duo img { height: auto; aspect-ratio: 3 / 4; }
 .tl-imgs { display: none; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 10px; margin-top: 14px; max-width: 460px; }
@@ -319,6 +319,7 @@ a.thumb:hover img, .card:hover .thumb img { transform: scale(1.04); }
 
 .two { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 100px); align-items: start; }
 .two.two--mid { align-items: center; }
+@media (min-width: 861px) { .two.two--story { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); } }
 @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
 
 /* ---------- contact: quotes ---------- */
