@@ -28,6 +28,43 @@
   window.addEventListener('resize', updateNav);
   updateNav();
 
+  /* ---- smooth scrolling for mouse wheels and trackpads: the page glides to where you scrolled instead of jumping there.
+     Touch, keyboard and scrollbar stay native, and it is off for visitors who ask for less motion. ---- */
+  if (!noMotion) {
+    const GLIDE = 140;                          // milliseconds: higher gives a longer, softer glide
+    let target = 0, current = 0, expected = 0, before = 0, frameId = 0;
+    const stop = () => { cancelAnimationFrame(frameId); frameId = 0; };
+    const innerScroller = (node, dy) => {       // text boxes and other areas with their own scrollbar keep it
+      for (let el = node; el && el !== document.body && el !== doc; el = el.parentElement) {
+        if (el.scrollHeight > el.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(el).overflowY)
+          && (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1)) return true;
+      }
+      return false;
+    };
+    const frame = (now) => {
+      if (Math.abs(window.scrollY - expected) > 2) return stop();   // something else moved the page, so let it
+      const dt = before ? Math.min(50, now - before) : 16.7;
+      before = now;
+      current += (target - current) * (1 - Math.exp(-dt / GLIDE));
+      if (Math.abs(target - current) < 0.5) current = target;
+      window.scrollTo({ top: current, behavior: 'instant' });
+      expected = window.scrollY;
+      frameId = current === target ? 0 : requestAnimationFrame(frame);
+    };
+    window.addEventListener('wheel', (e) => {
+      if (e.defaultPrevented || !e.cancelable || e.ctrlKey || e.shiftKey) return;          // zoom and sideways stay native
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || document.body.style.overflow === 'hidden' || innerScroller(e.target, e.deltaY)) return;
+      e.preventDefault();
+      if (!frameId) { target = current = expected = window.scrollY; before = 0; }
+      const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? window.innerHeight : 1;
+      // one notch never moves more than 100px: some screens report bigger steps (150 at 150% Windows scaling)
+      const step = Math.max(-100, Math.min(100, e.deltaY * unit));
+      target = Math.max(0, Math.min(doc.scrollHeight - window.innerHeight, target + step));
+      if (!frameId) frameId = requestAnimationFrame(frame);
+    }, { passive: false });
+    ['mousedown', 'keydown', 'touchstart'].forEach((type) => window.addEventListener(type, stop, { passive: true }));
+  }
+
   /* ---- mobile menu ---- */
   const menu = document.getElementById('menu');
   const burger = document.getElementById('burger');
